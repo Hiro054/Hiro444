@@ -1,9 +1,9 @@
  :root {
-      --bg: #030303;
-      --surface: #0c0c0c;
-      --surface-2: #111111;
-      --border: #1c1c1c;
-      --border-2: #2a2a2a;
+      --bg: #000000;
+      --surface: #000000;
+      --surface-2: #000000;
+      --border: #272727;
+      --border-2: #2b2a2a;
       --text: #f0f0f0;
       --text-dim: #8a8a8a;
       --text-mute: #555555;
@@ -771,4 +771,184 @@
   font-size: 0.9rem;
   opacity: 0.75;
   line-height: 1.6;
+}
+
+.orbit {
+  position: relative;
+  width: min(340px, 80vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+
+.orbit img {
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 4px solid #0a1230;
+  box-shadow: 0 0 40px rgba(30, 144, 255, 0.45);
+  position: relative;
+  z-index: 2;
+}
+
+
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 15%,
+    #1e90ff 40%,
+    #00d4ff 60%,
+    #4d6bff 80%,
+    transparent 95%
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  filter: drop-shadow(0 0 10px #1e90ff);
+  animation: orbitSpin 4s linear infinite;
+}
+
+
+.orbit::after {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  border: 2px dashed rgba(0, 170, 255, 0.6);
+  animation: orbitSpin 14s linear infinite reverse;
+}
+
+
+.orbit-dot {
+  position: absolute;
+  inset: 0;
+  animation: orbitSpin 6s linear infinite;
+}
+.orbit-dot::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: #00d4ff;
+  box-shadow: 0 0 14px 4px #00d4ff;
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit::before, .orbit::after, .orbit-dot { animation: none; }
+}
+
+
+.orbit {
+  animation: orbitFloat 5s ease-in-out infinite;
+}
+@keyframes orbitFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+.orbit img {
+  animation: orbitGlow 3s ease-in-out infinite;
+}
+@keyframes orbitGlow {
+  0%, 100% { box-shadow: 0 0 25px rgba(30, 144, 255, 0.35); }
+  50%      { box-shadow: 0 0 60px rgba(0, 212, 255, 0.8); }
+}
+
+
+.orbit-dot::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #4d6bff;
+  box-shadow: 0 0 12px 3px #4d6bff;
+}
+
+/* Photo zooms slightly when you hover */
+.orbit img { transition: transform 0.4s ease; }
+.orbit:hover img { transform: scale(1.05); }  
+
+.orbit {
+  position: relative;
+  width: min(340px, 80vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+/* The photo */
+.orbit img {
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 4px solid #0a1230;
+  box-shadow: 0 0 40px rgba(30, 144, 255, 0.45);
+  position: relative;
+  z-index: 2;
+}
+
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(30, 144, 255, 0.25);
+}
+
+.orbit-dot {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  animation: orbitSpin 5s linear infinite;
+}
+
+/* The blue ball */
+.orbit-dot::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #bfe9ff, #1e90ff 60%, #0b4fd6);
+  box-shadow: 0 0 16px 5px rgba(30, 144, 255, 0.9);
+}
+
+.orbit-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 70%, #1e90ff 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  filter: drop-shadow(0 0 6px #1e90ff);
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
 }
